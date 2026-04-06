@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ワセハック | 早稲田大学をハックせよ</title>
+<meta name="description" content="早稲田大学生のための情報プラットフォーム。サークル・グルメ・キャリアを一元化。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C0B09;--ink2:rgba(12,11,9,.6);--ink3:rgba(12,11,9,.3);
+  --paper:#F2EDE4;--paper2:#EDE7DC;
+  --red:#A91A1C;--red2:#C52022;--red-pale:rgba(169,26,28,.08);
+  --line:rgba(12,11,9,.1);--line2:rgba(12,11,9,.18);
+  --inv:#0C0B09;--inv-t:#F2EDE4;--inv-l:rgba(242,237,228,.1);
+  --fs:'Noto Serif JP',serif;--fn:'Noto Sans JP',sans-serif;--fm:'Space Mono',monospace;
+  --nh:56px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--fn);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nh);background:var(--paper);border-bottom:1px solid var(--line2);display:flex;align-items:center;padding:0 clamp(1.2rem,4vw,3rem)}
+.nlogo{display:flex;align-items:center;font-family:var(--fs);font-size:15px;font-weight:900;cursor:pointer;border-right:1px solid var(--line2);padding-right:1.5rem;margin-right:1.5rem;height:var(--nh)}
+.nlm{width:28px;height:28px;background:var(--red);color:#fff;font-family:var(--fm);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-1px;margin-right:8px;flex-shrink:0}
+.nlinks{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;height:var(--nh)}
+.nlinks::-webkit-scrollbar{display:none}
+.nl{padding:0 1.1rem;height:var(--nh);display:flex;align-items:center;font-size:12px;font-weight:500;white-space:nowrap;color:var(--ink2);transition:color .15s;border-right:1px solid var(--line);cursor:pointer}
+.nl:hover{color:var(--ink)}.nl.active{color:var(--red);font-weight:700}
+.ncta{margin-left:auto;padding:0 1.5rem;height:var(--nh);background:var(--red);color:#fff;font-size:12px;font-weight:700;font-family:var(--fm);display:flex;align-items:center;border-left:1px solid var(--line2)}
+.ncta:hover{background:var(--red2)}
+.page{display:none;padding-top:var(--nh);min-height:100vh}.page.active{display:block}
+/* ticker */
+.ticker{background:var(--inv);overflow:hidden;border-bottom:1px solid var(--inv-l);height:36px;display:flex;align-items:center}
+.ticker-i{display:flex;animation:tick 28s linear infinite;width:max-content;height:100%;align-items:center}
+.ticker:hover .ticker-i{animation-play-state:paused}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--inv-t);opacity:.7;padding:0 2rem;border-right:1px solid var(--inv-l);height:100%;display:flex;align-items:center;white-space:nowrap}
+/* hero */
+.hero{padding:clamp(5rem,12vw,9rem) clamp(1.2rem,4vw,3rem) clamp(3rem,6vw,5rem);border-bottom:1px solid var(--line2)}
+.hk{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:2rem;display:flex;align-items:center;gap:12px}
+.hk::before{content:"";display:block;width:40px;height:1px;background:var(--red)}
+.hero h1{font-family:var(--fs);font-size:clamp(3.5rem,13vw,10rem);font-weight:900;line-height:.9;letter-spacing:-4px;max-width:1100px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hbody{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4rem;border-top:1px solid var(--line2)}
+@media(max-width:700px){.hbody{grid-template-columns:1fr}}
+.hcol{padding:2rem;border-right:1px solid var(--line2)}.hcol:last-child{border-right:none}
+.hsn{font-family:var(--fs);font-size:3.5rem;font-weight:900;letter-spacing:-2px;line-height:1;color:var(--red)}
+.hsl{font-size:11px;color:var(--ink2);margin-top:4px;font-family:var(--fm);letter-spacing:1px}
+.hdesc{font-size:14px;color:var(--ink2);line-height:1.8;font-weight:300}
+/* section */
+.sec{border-bottom:1px solid var(--line2);padding:clamp(3rem,7vw,5rem) clamp(1.2rem,4vw,3rem)}
+.sec-inv{background:var(--inv);color:var(--inv-t);border-bottom:1px solid var(--inv-l)}
+.shd{display:grid;grid-template-columns:auto 1fr;gap:0;margin-bottom:3rem;border-bottom:1px solid var(--line2);align-items:end;padding-bottom:1.5rem}
+.sec-inv .shd{border-bottom-color:var(--inv-l)}
+.snum{font-family:var(--fm);font-size:10px;letter-spacing:2px;color:var(--ink3);padding-right:2rem;border-right:1px solid var(--line2);margin-right:2rem;align-self:center}
+.sec-inv .snum{color:rgba(242,237,228,.3);border-right-color:var(--inv-l)}
+.sk{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.st{font-family:var(--fs);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1}
+.sec-inv .st{color:var(--inv-t)}
+.slink{font-family:var(--fm);font-size:10px;color:var(--ink3);cursor:pointer;display:flex;align-items:center;gap:8px;align-self:flex-end;margin-left:auto}
+.slink:hover{color:var(--ink)}.slink::after{content:"→"}
+/* panels */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-top:none}
+@media(max-width:680px){.panels{grid-template-columns:1fr}}
+.panel{padding:3rem 2rem;border-right:1px solid var(--line2);cursor:pointer;transition:background .2s;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;overflow:hidden}
+.panel:last-child{border-right:none}.panel:hover{background:var(--paper2)}
+.panel::before{content:attr(data-num);position:absolute;bottom:-1.5rem;right:1.5rem;font-family:var(--fs);font-size:8rem;font-weight:900;color:rgba(12,11,9,.04);line-height:1;pointer-events:none;letter-spacing:-4px}
+.pk{font-family:var(--fm);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+.pn{font-family:var(--fs);font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:900;letter-spacing:-1px;line-height:1.05;margin-bottom:1.2rem}
+.pd{font-size:13px;color:var(--ink2);line-height:1.75;font-weight:300}
+.pb{display:flex;align-items:center;justify-content:space-between;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pc{font-family:var(--fm);font-size:10px;color:var(--ink3)}
+.pa{width:36px;height:36px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink3);transition:all .2s}
+.panel:hover .pa{background:var(--red);border-color:var(--red);color:#fff}
+.ptags{display:flex;gap:5px;flex-wrap:wrap;margin-top:1rem}
+.ptag{font-family:var(--fm);font-size:9px;border:1px solid var(--line2);padding:3px 8px;color:var(--ink3)}
+/* art grid */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));border-left:1px solid var(--line2);border-top:1px solid var(--line2)}
+.acard{padding:1.8rem;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer;transition:background .15s}
+.acard:hover{background:var(--paper2)}
+.aic{font-size:1.6rem;margin-bottom:1rem;display:block}
+.acat{font-family:var(--fm);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+.atit{font-family:var(--fs);font-size:.95rem;font-weight:700;line-height:1.4;margin-bottom:.6rem}
+.adesc{font-size:12px;color:var(--ink2);line-height:1.7;font-weight:300}
+.afoot{margin-top:1.2rem;display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;color:var(--ink3)}
+/* circle grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-left:1px solid var(--line2);border-top:1px solid var(--line2)}
+.ccard{padding:1.8rem;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer;transition:background .15s}
+.ccard:hover{background:var(--paper2)}
+.cch{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem}
+.ccico{width:44px;height:44px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.ccn{font-family:var(--fs);font-size:.95rem;font-weight:700;line-height:1.3;margin-bottom:2px}
+.cct{font-size:10.5px;color:var(--ink3);font-family:var(--fm)}
+.ccdesc{font-size:12px;color:var(--ink2);line-height:1.7;font-weight:300;margin-bottom:1rem}
+.ccf{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding-top:1rem;border-top:1px solid var(--line)}
+.tag{padding:3px 9px;font-size:10px;font-family:var(--fm);border:1px solid var(--line2);color:var(--ink3);cursor:pointer;transition:all .15s}
+.tag:hover,.tag.on{border-color:var(--red);color:var(--red);background:var(--red-pale)}
+.bhot{font-family:var(--fm);font-size:9px;background:var(--inv);color:var(--inv-t);padding:2px 7px}
+.ccmem{margin-left:auto;font-family:var(--fm);font-size:10px;color:var(--ink3)}
+/* filter */
+.fbar{display:flex;margin-bottom:1.8rem;border:1px solid var(--line2);align-items:center}
+.fic{padding:0 1rem;font-size:13px;color:var(--ink3);border-right:1px solid var(--line2);height:44px;display:flex;align-items:center}
+.si{flex:1;padding:0 1rem;height:44px;background:transparent;border:none;color:var(--ink);font-size:13px;font-family:var(--fn);outline:none}
+.si::placeholder{color:var(--ink3)}
+.ftgs{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:1.8rem;border:1px solid var(--line2);border-top:none}
+.ftgs::-webkit-scrollbar{display:none}
+.ftg{padding:0 14px;height:38px;display:flex;align-items:center;font-size:11px;font-family:var(--fm);border-right:1px solid var(--line2);color:var(--ink3);cursor:pointer;transition:all .15s;white-space:nowrap}
+.ftg:hover{background:var(--paper2)}.ftg.on{background:var(--red);color:#fff}
+.catnav{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:1.8rem;border:1px solid var(--line2)}
+.catnav::-webkit-scrollbar{display:none}
+.catb{padding:0 14px;height:40px;display:flex;align-items:center;font-size:11px;font-family:var(--fm);border-right:1px solid var(--line2);color:var(--ink3);cursor:pointer;transition:all .15s;white-space:nowrap}
+.catb:hover{background:var(--paper2)}.catb.on{background:var(--red);color:#fff}
+/* detail */
+.dh{padding:clamp(3rem,7vw,5rem) clamp(1.2rem,4vw,3rem);border-bottom:1px solid var(--line2)}
+.dk{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.dtit{font-family:var(--fs);font-size:clamp(2rem,6vw,4rem);font-weight:900;letter-spacing:-2px;line-height:.95;margin-bottom:1.2rem}
+.dmeta{font-family:var(--fm);font-size:10.5px;color:var(--ink3);display:flex;gap:1.5rem;flex-wrap:wrap}
+.db{padding:clamp(2rem,5vw,4rem) clamp(1.2rem,4vw,3rem);max-width:840px}
+.ds{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.ds:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.ds h2{font-family:var(--fs);font-size:1.05rem;font-weight:700;margin-bottom:.9rem;padding-left:1rem;border-left:3px solid var(--red)}
+.ds p{font-size:13.5px;color:var(--ink2);line-height:1.85;font-weight:300}
+.bb{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10.5px;color:var(--ink3);cursor:pointer;margin-bottom:1.5rem;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.bb:hover{color:var(--ink)}
+/* ogob */
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-left:1px solid var(--line2);border-top:1px solid var(--line2)}
+.oc{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer;transition:background .15s;overflow:hidden}
+.oc:hover{background:var(--paper2)}
+.ocov{height:80px;position:relative}
+.oav{width:52px;height:52px;border:2px solid var(--paper);background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;position:absolute;bottom:-20px;left:1.5rem}
+.obody{padding:2rem 1.5rem 1.5rem}
+.oname{font-family:var(--fs);font-size:1rem;font-weight:700;margin-bottom:2px}
+.oco2{font-family:var(--fm);font-size:10px;color:var(--red);margin-bottom:3px}
+.odept{font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:1rem}
+.oq{font-size:12.5px;color:var(--ink2);line-height:1.7;border-left:2px solid var(--red);padding-left:.9rem;font-weight:300;font-style:italic}
+.tl{list-style:none;border-left:2px solid var(--line2);padding-left:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.tl li{position:relative;font-size:13px;color:var(--ink2);font-weight:300;line-height:1.7}
+.tl li::before{content:"";position:absolute;left:-1.65rem;top:.5em;width:7px;height:7px;background:var(--red)}
+.tl li strong{color:var(--ink);font-weight:700}
+/* events */
+.evlist{border:1px solid var(--line2);border-bottom:none}
+.evrow{display:flex;align-items:center;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .15s}
+.evrow:hover{background:var(--paper2)}
+.evd{width:80px;min-width:80px;padding:1.2rem 0;display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--line2);background:var(--red);color:#fff}
+.evm{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+.evday{font-family:var(--fs);font-size:1.8rem;font-weight:900;line-height:1}
+.evi{flex:1;padding:1.2rem 1.6rem}
+.evt{font-family:var(--fs);font-weight:700;font-size:.95rem;margin-bottom:4px}
+.evmeta{font-family:var(--fm);font-size:10.5px;color:var(--ink3);display:flex;gap:1rem;flex-wrap:wrap}
+.evbadge{padding:0 1.2rem;border-left:1px solid var(--line2);font-family:var(--fm);font-size:10px;color:var(--ink3);display:flex;align-items:center;min-width:80px;justify-content:center}
+/* intern */
+.ilist{border:1px solid var(--line2);border-bottom:none}
+.irow{display:flex;align-items:center;border-bottom:1px solid var(--line2);padding:1.2rem 1.5rem;cursor:pointer;transition:background .15s}
+.irow:hover{background:var(--paper2)}
+.ilogo{width:40px;height:40px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;margin-right:1.2rem}
+.ibody{flex:1}
+.ico2{font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:3px}
+.itit{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.itags{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-family:var(--fm);font-size:9.5px;border:1px solid var(--line2);padding:2px 8px;color:var(--ink3)}
+.btype{font-family:var(--fm);font-size:9.5px;background:var(--red);color:#fff;padding:2px 8px}
+/* buttons */
+.bpri{display:inline-flex;align-items:center;gap:8px;padding:0 1.5rem;height:44px;background:var(--red);color:#fff;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:background .15s;cursor:pointer}
+.bpri:hover{background:var(--red2)}
+.bghost{display:inline-flex;align-items:center;gap:8px;padding:0 1.5rem;height:44px;border:1px solid var(--line2);color:var(--ink);font-family:var(--fm);font-size:11px;letter-spacing:.5px;text-transform:uppercase;transition:all .15s;cursor:pointer;background:none}
+.bghost:hover{border-color:var(--red);color:var(--red)}
+/* opinion */
+.opform{border:1px solid var(--line2)}
+.opfh{display:flex;align-items:center;border-bottom:1px solid var(--line2)}
+.opfl{padding:0 1.5rem;height:48px;display:flex;align-items:center;font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink2);border-right:1px solid var(--line2)}
+.opfb{padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.frow{display:flex;border:1px solid var(--line2)}
+.flbl{padding:0 1rem;min-width:100px;display:flex;align-items:center;font-family:var(--fm);font-size:10px;color:var(--ink3);border-right:1px solid var(--line2);background:var(--paper2);flex-shrink:0}
+.finp{flex:1;padding:12px 14px;background:transparent;border:none;outline:none;font-size:13px;font-family:var(--fn);color:var(--ink)}
+.finp::placeholder{color:var(--ink3)}
+select.finp{cursor:pointer}
+textarea.finp{resize:vertical;min-height:100px;line-height:1.7}
+.opitem{padding:1.2rem 2rem;border-bottom:1px solid var(--line);display:flex;gap:1.5rem;align-items:flex-start}
+.opcb{font-family:var(--fm);font-size:9px;background:var(--red);color:#fff;padding:3px 8px;flex-shrink:0;margin-top:2px;white-space:nowrap}
+.optxt{font-size:13px;color:var(--ink2);line-height:1.7;flex:1;font-weight:300}
+.opmeta{font-family:var(--fm);font-size:10px;color:var(--ink3);margin-top:4px}
+/* analysis */
+.abox{border:1px solid var(--line2);border-top:none}
+.abh{display:flex;align-items:center;background:var(--inv);color:var(--inv-t)}
+.ahl{padding:1rem 1.5rem;font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;border-right:1px solid var(--inv-l);flex:1}
+.abn{padding:1rem 1.5rem;font-family:var(--fm);font-size:10px;color:rgba(242,237,228,.5)}
+.abody{padding:2rem}
+.ald{display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:11px;color:var(--ink2);padding:1rem 0}
+.ald::before{content:"";width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.asec{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.asec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.astt{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.thl{display:flex;flex-direction:column;border:1px solid var(--line2)}
+.thi{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:.8rem 1.2rem}
+.thi:last-child{border-bottom:none}
+.thn{flex:1;font-size:13px;font-weight:500}
+.thc{font-family:var(--fm);font-size:10px;color:var(--ink3);padding:0 1rem;border-left:1px solid var(--line)}
+.thbw{width:100px;padding:0 1rem;border-left:1px solid var(--line)}
+.thb{height:4px;background:var(--line2)}
+.thbf{height:100%;background:var(--red)}
+.gcard{border:1px solid var(--line2);border-top:none;padding:1.5rem;cursor:pointer;transition:background .15s}
+.gcard:first-child{border-top:1px solid var(--line2)}.gcard:hover{background:var(--paper2)}
+.gct{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.gctit{font-family:var(--fs);font-size:1rem;font-weight:700;margin-bottom:5px}
+.gcd{font-size:12px;color:var(--ink2);font-weight:300;line-height:1.6}
+.mlock{background:var(--paper2);border:1px dashed var(--line2);padding:2rem;text-align:center;margin-top:1.5rem}
+.mlt{font-family:var(--fs);font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.mld{font-size:12.5px;color:var(--ink2);margin-bottom:1.2rem;font-weight:300}
+.mdays{font-family:var(--fm);font-size:2rem;font-weight:700;color:var(--red);margin-bottom:4px}
+/* strategy */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border-left:1px solid var(--line2);border-top:1px solid var(--line2)}
+.sc2{padding:2rem;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.sn2{font-family:var(--fs);font-size:2.5rem;font-weight:900;color:var(--red);letter-spacing:-1px;margin-bottom:.6rem}
+.st2{font-family:var(--fs);font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
+.sd2{font-size:12.5px;color:var(--ink2);line-height:1.75;font-weight:300}
+/* privacy */
+.priv h2{font-family:var(--fs);font-size:1.1rem;font-weight:700;margin-bottom:.8rem;margin-top:2.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line2)}
+.priv h2:first-child{margin-top:0}
+.priv p,.priv li{font-size:13px;color:var(--ink2);line-height:1.9;font-weight:300}
+.priv ul{padding-left:1.5rem;margin-top:.5rem}
+.priv li{margin-bottom:4px}
+.lu{font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:2.5rem}
+/* shindan */
+.shin-w{max-width:580px;margin:0 auto;padding:clamp(2.5rem,6vw,5rem) clamp(1.2rem,4vw,3rem)}
+.sprog{height:2px;background:var(--line2);margin-bottom:2.5rem}
+.spf{height:100%;background:var(--red);transition:width .4s ease}
+.qcard{border:1px solid var(--line2);border-top:3px solid var(--red);margin-bottom:1.2rem}
+.qhead{padding:1.5rem 1.5rem .5rem;border-bottom:1px solid var(--line)}
+.qnum{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+.qtxt{font-family:var(--fs);font-size:1.1rem;font-weight:700;line-height:1.4;padding-bottom:1rem}
+.qopts{display:flex;flex-direction:column}
+.qopt{padding:.9rem 1.5rem;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2);cursor:pointer;transition:all .15s;text-align:left;display:flex;align-items:center;gap:10px}
+.qopt::before{content:"";width:10px;height:10px;border:1px solid var(--line2);flex-shrink:0}
+.qopt:last-child{border-bottom:none}.qopt:hover{background:var(--paper2)}.qopt:hover::before{border-color:var(--red)}
+.qopt.sel{background:var(--red-pale);color:var(--red)}.qopt.sel::before{background:var(--red);border-color:var(--red)}
+.rw{border:1px solid var(--line2);border-top:3px solid var(--red)}
+.rbanner{padding:2.5rem;text-align:center;border-bottom:1px solid var(--line2)}
+.rico{font-size:3rem;margin-bottom:.8rem}
+.rtype{font-family:var(--fm);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.rname{font-family:var(--fs);font-size:1.8rem;font-weight:900;letter-spacing:-1px;color:var(--red);margin-bottom:.6rem}
+.rdesc{font-size:13px;color:var(--ink2);line-height:1.75;font-weight:300;max-width:400px;margin:0 auto}
+.rbody{padding:2rem}
+.rspots{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);margin-bottom:1.5rem}
+@media(max-width:420px){.rspots{grid-template-columns:1fr}}
+.spit{padding:1rem;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.spcat{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.spn{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.spno{font-size:11px;color:var(--ink3);font-weight:300}
+.rbtn{width:100%;padding:.9rem;border:1px solid var(--line2);font-size:12px;font-family:var(--fm);color:var(--ink3);cursor:pointer;transition:all .15s;background:none;margin-top:8px}
+.rbtn:hover{border-color:var(--red);color:var(--red)}
+/* footer */
+footer{background:var(--inv);color:var(--inv-t);border-top:1px solid var(--line2)}
+.finner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-bottom:1px solid var(--inv-l)}
+@media(max-width:800px){.finner{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.finner{grid-template-columns:1fr}}
+.fcol{padding:3rem 2rem;border-right:1px solid var(--inv-l)}.fcol:last-child{border-right:none}
+.flogo{font-family:var(--fs);font-size:1.3rem;font-weight:900;margin-bottom:.8rem}
+.fdesc{font-size:12.5px;color:rgba(242,237,228,.5);line-height:1.8;font-weight:300}
+.fcol h4{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.4);margin-bottom:1rem}
+.fcol a{display:block;font-size:12.5px;color:rgba(242,237,228,.6);margin-bottom:8px;cursor:pointer;transition:color .15s;font-weight:300}
+.fcol a:hover{color:var(--inv-t)}
+.fbot{padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.fbot p{font-family:var(--fm);font-size:10px;color:rgba(242,237,228,.4);letter-spacing:.5px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.vis{opacity:1;transform:none}
+.empty{padding:3rem;text-align:center;font-family:var(--fm);font-size:11px;color:var(--ink3);letter-spacing:1px;border:1px solid var(--line2)}
+@media(max-width:600px){.hero h1{letter-spacing:-2px}.panels,.finner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nlogo" onclick="goPage('home')"><div class="nlm">WH</div>ワセハック</div>
+  <div class="nlinks">
+    <span class="nl active" data-p="home" onclick="goPage('home')">HOME</span>
+    <span class="nl" data-p="circles" onclick="goPage('circles')">サークル</span>
+    <span class="nl" data-p="lifehack" onclick="goPage('lifehack')">ライフハック</span>
+    <span class="nl" data-p="career" onclick="goPage('career')">キャリア</span>
+    <span class="nl" data-p="opinion" onclick="goPage('opinion')">意見箱</span>
+    <span class="nl" data-p="shindan" onclick="goPage('shindan')">診断</span>
+    <span class="nl" data-p="line-strategy" onclick="goPage('line-strategy')">LINE戦略</span>
+  </div>
+  <button class="ncta" onclick="goPage('circles')">🌸 新歓 2025</button>
+</nav>
+
+<div class="page active" id="page-home">
+  <div class="ticker"><div class="ticker-i" id="ticker-a"></div></div>
+  <section class="hero">
+    <div class="hk">WASEHACK — 早稲田大学情報プラットフォーム</div>
+    <h1>早稲田を、<br><em>ハック</em>せよ。</h1>
+    <div class="hbody">
+      <div class="hcol"><div class="hsn">120+</div><div class="hsl">REGISTERED CIRCLES</div></div>
+      <div class="hcol"><div class="hsn">300+</div><div class="hsl">LIFEHACK ARTICLES</div></div>
+      <div class="hcol"><div class="hsn">50+</div><div class="hsl">OG / OB INTERVIEWS</div></div>
+      <div class="hcol"><div class="hdesc">サークル・グルメ・キャリア。<br>早稲田大学生活のすべてが、ここにある。</div></div>
+    </div>
+  </section>
+  <section class="sec" style="padding:0">
+    <div style="padding:1.5rem clamp(1.2rem,4vw,3rem);border-bottom:1px solid var(--line2)">
+      <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)">― どこから始める？ Choose your path.</div>
+    </div>
+    <div class="panels">
+      <div class="panel" data-num="01" onclick="goPage('circles')">
+        <div><div class="pk">01 / CIRCLES</div><div class="pn">サークル<br>探し</div><div class="pd">120以上のサークルから「自分の居場所」を見つけよう。インカレ・ゆるめ・体育会系まで完全網羅。</div><div class="ptags"><span class="ptag">インカレ</span><span class="ptag">ゆるめ</span><span class="ptag">体育会系</span><span class="ptag">真剣系</span></div></div>
+        <div class="pb"><div class="pc">120+ CIRCLES</div><div class="pa">→</div></div>
+      </div>
+      <div class="panel" data-num="02" onclick="goPage('lifehack')">
+        <div><div class="pk">02 / LIFEHACK</div><div class="pn">ライフ<br>ハック</div><div class="pd">食・カフェ・バイト・観光。早稲田周辺を完全攻略するための情報がここに。</div><div class="ptags"><span class="ptag">ランチ</span><span class="ptag">カフェ</span><span class="ptag">バイト</span><span class="ptag">観光</span></div></div>
+        <div class="pb"><div class="pc">300+ ARTICLES</div><div class="pa">→</div></div>
+      </div>
+      <div class="panel" data-num="03" onclick="goPage('career')">
+        <div><div class="pk">03 / CAREER</div><div class="pn">キャリア<br>設計</div><div class="pd">先輩OGOBの経験談・インターン情報・就活対策。「なりたい自分」への道を描こう。</div><div class="ptags"><span class="ptag">OGOB</span><span class="ptag">インターン</span><span class="ptag">就活</span><span class="ptag">相談</span></div></div>
+        <div class="pb"><div class="pc">50+ OGOB</div><div class="pa">→</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec reveal">
+    <div class="shd"><div class="snum">— 01</div><div><div class="sk">LATEST ARTICLES</div><div class="st">注目の記事</div></div><span class="slink" onclick="goPage('lifehack')">すべて見る</span></div>
+    <div class="agrid" id="home-arts"></div>
+  </section>
+  <section class="sec reveal">
+    <div class="shd"><div class="snum">— 02</div><div><div class="sk">POPULAR CIRCLES</div><div class="st">注目サークル</div></div><span class="slink" onclick="goPage('circles')">すべて見る</span></div>
+    <div class="cgrid" id="home-circles"></div>
+  </section>
+  <section class="sec sec-inv reveal">
+    <div class="shd"><div class="snum">— 03</div><div><div class="sk">WASEHACK EVENTS</div><div class="st">主催イベント</div></div></div>
+    <div class="evlist" id="home-events"></div>
+  </section>
+  <section class="sec reveal">
+    <div class="shd"><div class="snum">— 04</div><div><div class="sk">DIAGNOSIS TOOLS</div><div class="st">診断ツール</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2)">
+      <div style="padding:2.5rem 2rem;border-right:1px solid var(--line2);cursor:pointer;transition:background .15s" onclick="goPage('shindan-waseda')" onmouseenter="this.style.background='var(--paper2)'" onmouseleave="this.style.background=''">
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem">PERSONALITY TEST</div>
+        <div style="font-family:var(--fs);font-size:1.5rem;font-weight:900;letter-spacing:-.5px;margin-bottom:.6rem">早稲田診断</div>
+        <div style="font-size:12.5px;color:var(--ink2);line-height:1.7;font-weight:300">5問に答えて、あなたの早稲田スタイルを診断しよう。6タイプの中からあなたを分類。</div>
+        <div style="margin-top:1.5rem;font-family:var(--fm);font-size:10px;color:var(--ink3)">診断を始める <span style="color:var(--red)">→</span></div>
+      </div>
+      <div style="padding:2.5rem 2rem;cursor:pointer;transition:background .15s" onclick="goPage('shindan-circle')" onmouseenter="this.style.background='var(--paper2)'" onmouseleave="this.style.background=''">
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem">CIRCLE MATCHING</div>
+        <div style="font-family:var(--fs);font-size:1.5rem;font-weight:900;letter-spacing:-.5px;margin-bottom:.6rem">サークル診断</div>
+        <div style="font-size:12.5px;color:var(--ink2);line-height:1.7;font-weight:300">価値観・ライフスタイルから、あなたに合うサークルジャンルを提案します。</div>
+        <div style="margin-top:1.5rem;font-family:var(--fm);font-size:10px;color:var(--ink3)">診断を始める <span style="color:var(--red)">→</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-inv reveal">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(169,26,28,.8);margin-bottom:1rem">― YOUR VOICE</div>
+        <div style="font-family:var(--fs);font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;letter-spacing:-1px;color:var(--inv-t);margin-bottom:.8rem">意見を送ろう</div>
+        <div style="font-size:13px;color:rgba(242,237,228,.6);line-height:1.8;font-weight:300;max-width:420px">「こんな情報がほしい」「こんな機能があれば」——あなたの声がワセハックをつくります。AIが月末に分析してコンテンツ化します。</div>
+      </div>
+      <button class="bpri" onclick="goPage('opinion')" style="background:var(--red)">意見箱へ →</button>
+    </div>
+  </section>
+  <footer>
+    <div class="finner">
+      <div class="fcol"><div class="flogo">ワセハック</div><div class="fdesc">早稲田大学をハックするための<br>学生情報プラットフォーム。<br>学生の、学生による、学生のために。</div></div>
+      <div class="fcol"><h4>Contents</h4><a onclick="goPage('circles')">サークル探し</a><a onclick="goPage('lifehack')">ライフハック</a><a onclick="goPage('career')">キャリア</a><a onclick="goPage('opinion')">意見箱</a></div>
+      <div class="fcol"><h4>Services</h4><a>サークルを登録</a><a>お店を掲載</a><a>OGOB登録</a><a onclick="goPage('line-strategy')">LINE戦略</a></div>
+      <div class="fcol"><h4>Legal</h4><a onclick="goPage('privacy')">プライバシーポリシー</a><a>利用規約</a><a>お問い合わせ</a></div>
+    </div>
+    <div class="fbot"><p>© 2025 WASEHACK. ALL RIGHTS RESERVED.</p><p>EARLY ACCESS BETA</p></div>
+  </footer>
+</div>
+
+<div class="page" id="page-circles">
+  <section class="sec">
+    <div class="shd"><div class="snum">― C</div><div><div class="sk">CIRCLE DIRECTORY</div><div class="st">サークルを探す</div></div></div>
+    <div style="background:var(--red-pale);border:1px solid rgba(169,26,28,.2);padding:1.2rem 1.6rem;margin-bottom:2rem;font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red)">🌸 2025 新歓特集開催中 — 4〜5月の新歓情報を随時更新</div>
+    <div class="fbar"><div class="fic">🔍</div><input class="si" id="circ-q" oninput="filterC()" placeholder="サークル名で検索…"></div>
+    <div class="ftgs" id="ctags"></div>
+    <div class="cgrid" id="circ-grid"></div>
+  </section>
+</div>
+<div class="page" id="page-circle-det"><div id="circ-det"></div></div>
+
+<div class="page" id="page-lifehack">
+  <section class="sec">
+    <div class="shd"><div class="snum">― L</div><div><div class="sk">LIFEHACK GUIDE</div><div class="st">ライフハック</div></div></div>
+    <div class="catnav" id="lcats"></div>
+    <div class="fbar"><div class="fic">🔍</div><input class="si" id="art-q" oninput="filterA()" placeholder="記事・スポットを検索…"></div>
+    <div class="agrid" id="art-grid"></div>
+  </section>
+</div>
+<div class="page" id="page-art-det"><div id="art-det"></div></div>
+
+<div class="page" id="page-career">
+  <section class="sec">
+    <div class="shd"><div class="snum">― K</div><div><div class="sk">CAREER & INTERNSHIP</div><div class="st">キャリア</div></div></div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem">OG / OB INTERVIEWS</div>
+    <div style="font-family:var(--fs);font-size:1.3rem;font-weight:900;letter-spacing:-.5px;margin-bottom:1.5rem">先輩OGOBインタビュー</div>
+    <div class="ogrid" id="ogob-grid" style="margin-bottom:3rem"></div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem">CAREER EVENTS</div>
+    <div style="font-family:var(--fs);font-size:1.3rem;font-weight:900;letter-spacing:-.5px;margin-bottom:1.5rem">キャリアイベント</div>
+    <div class="evlist" id="career-events" style="margin-bottom:3rem"></div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem">INTERNSHIPS</div>
+    <div style="font-family:var(--fs);font-size:1.3rem;font-weight:900;letter-spacing:-.5px;margin-bottom:1.5rem">インターン情報</div>
+    <div class="ilist" id="intern-list" style="margin-bottom:2rem"></div>
+    <div style="background:var(--inv);color:var(--inv-t);padding:4rem 3rem;text-align:center;border:1px solid var(--line2)">
+      <div style="font-size:2rem;margin-bottom:.5rem">💬</div>
+      <div style="font-family:var(--fs);font-size:clamp(1.5rem,3vw,2rem);font-weight:900;letter-spacing:-1px;margin-bottom:.7rem">OGOBに直接相談しよう</div>
+      <p style="font-size:13.5px;color:rgba(242,237,228,.6);margin-bottom:1.8rem;font-weight:300">業界・職種・大学生活について、OGOBに直接メッセージを送れます。</p>
+      <button class="bpri" style="background:var(--red)">相談フォームへ →</button>
+    </div>
+  </section>
+</div>
+<div class="page" id="page-ogob-det"><div id="ogob-det"></div></div>
+
+<div class="page" id="page-opinion">
+  <section class="sec">
+    <div class="shd"><div class="snum">― V</div><div><div class="sk">YOUR VOICE MATTERS</div><div class="st">意見箱</div></div></div>
+    <div style="font-size:13.5px;color:var(--ink2);line-height:1.85;font-weight:300;max-width:680px;margin-bottom:2.5rem">
+      「こんな情報がほしい」「こんな機能があれば」——あなたの声がワセハックをつくります。<br>
+      投稿された意見はAIが月末に分析・整理し、優先度の高いものからコンテンツ化・機能化します。
+    </div>
+    <div class="opform">
+      <div class="opfh">
+        <div class="opfl">SUBMIT YOUR OPINION</div>
+        <div style="padding:0 1.5rem;font-family:var(--fm);font-size:10px;color:var(--ink3)">匿名投稿可 · 何件でも投稿できます</div>
+      </div>
+      <div class="opfb">
+        <div class="frow"><div class="flbl">カテゴリ</div><select id="op-cat" class="finp"><option>サークル情報</option><option>ライフハック</option><option>キャリア・就活</option><option>サイト機能・UI</option><option>イベント</option><option>LINE・SNS連携</option><option>その他</option></select></div>
+        <div class="frow"><div class="flbl">ニックネーム</div><input id="op-name" class="finp" placeholder="（任意）匿名 / ニックネーム"></div>
+        <div class="frow" style="align-items:flex-start"><div class="flbl" style="padding-top:12px">意見・要望</div><textarea id="op-text" class="finp" placeholder="例：高田馬場周辺の一人暮らし向け激安スーパーの特集が読みたい&#10;例：LINEで新歓情報が届くと便利&#10;例：OGOB相談がオンラインでもできると助かる"></textarea></div>
+        <div style="display:flex;justify-content:flex-end"><button class="bpri" onclick="submitOpinion()">意見を送る →</button></div>
+      </div>
+      <div id="opinion-list-wrap"></div>
+    </div>
+    <div style="margin-top:3rem">
+      <div style="font-family:var(--fs);font-size:1.3rem;font-weight:900;letter-spacing:-.5px;margin-bottom:.5rem">月末AI分析</div>
+      <div style="font-size:13px;color:var(--ink2);margin-bottom:1.5rem;font-weight:300;line-height:1.75">毎月末に投稿された意見をAIが分析・整理します。テーマ別の集計、優先度ランキング、コンテンツ提案を自動生成。</div>
+      <div id="monthly-status"></div>
+      <div class="abox" id="analysis-box" style="display:none">
+        <div class="abh"><div class="ahl">AI ANALYSIS RESULT</div><div class="abn" id="analysis-date"></div></div>
+        <div class="abody" id="analysis-body"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-shindan">
+  <section class="sec" style="padding:clamp(2rem,5vw,4rem) clamp(1.2rem,4vw,3rem)">
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">DIAGNOSIS TOOLS</div>
+    <div style="font-family:var(--fs);font-size:1.5rem;font-weight:900;letter-spacing:-.5px;margin-bottom:2rem">診断ツール</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2)">
+      <div style="padding:2.5rem 2rem;border-right:1px solid var(--line2);cursor:pointer" onclick="goPage('shindan-waseda')">
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem">PERSONALITY</div>
+        <div style="font-family:var(--fs);font-size:1.4rem;font-weight:900;margin-bottom:.5rem">早稲田診断</div>
+        <div style="font-size:12.5px;color:var(--ink2);font-weight:300">あなたの早稲田スタイルを6タイプで診断</div>
+        <div style="margin-top:1rem;font-family:var(--fm);font-size:10px;color:var(--red)">START →</div>
+      </div>
+      <div style="padding:2.5rem 2rem;cursor:pointer" onclick="goPage('shindan-circle')">
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem">MATCHING</div>
+        <div style="font-family:var(--fs);font-size:1.4rem;font-weight:900;margin-bottom:.5rem">サークル診断</div>
+        <div style="font-size:12.5px;color:var(--ink2);font-weight:300">価値観からサークルジャンルを提案</div>
+        <div style="margin-top:1rem;font-family:var(--fm);font-size:10px;color:var(--red)">START →</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="page" id="page-shindan-waseda">
+  <div class="shin-w">
+    <div class="bb" onclick="goPage('shindan')">← 診断トップ</div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">PERSONALITY TEST</div>
+    <div style="font-family:var(--fs);font-size:2rem;font-weight:900;letter-spacing:-1px;margin-bottom:.4rem">早稲田診断</div>
+    <div style="font-size:13px;color:var(--ink2);margin-bottom:2rem;font-weight:300">5問に答えて、あなたの早稲田スタイルを診断しよう。</div>
+    <div class="sprog"><div class="spf" id="wp-bar" style="width:0%"></div></div>
+    <div id="wp-content"></div>
+  </div>
+</div>
+<div class="page" id="page-shindan-circle">
+  <div class="shin-w">
+    <div class="bb" onclick="goPage('shindan')">← 診断トップ</div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">CIRCLE MATCHING</div>
+    <div style="font-family:var(--fs);font-size:2rem;font-weight:900;letter-spacing:-1px;margin-bottom:.4rem">サークル診断</div>
+    <div style="font-size:13px;color:var(--ink2);margin-bottom:2rem;font-weight:300">5問に答えて、あなたに合うサークルジャンルを見つけよう。</div>
+    <div class="sprog"><div class="spf" id="cp-bar" style="width:0%"></div></div>
+    <div id="cp-content"></div>
+  </div>
+</div>
+
+<div class="page" id="page-line-strategy">
+  <section class="sec">
+    <div class="shd"><div class="snum">― S</div><div><div class="sk">FUTURE ROADMAP</div><div class="st">LINE戦略</div></div></div>
+    <div style="font-size:13.5px;color:var(--ink2);line-height:1.9;font-weight:300;max-width:680px;margin-bottom:3rem">ワセハックのLINE公式アカウント・LINEミニアプリ展開は、学生との接点を増やし情報を日常的に届けるための最重要施策です。以下のロードマップで段階的に展開します。</div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem">PHASE ROADMAP</div>
+    <div class="sgrid" style="margin-bottom:3rem">
+      <div class="sc2"><div style="font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:var(--red);color:#fff;padding:3px 8px;display:inline-block;margin-bottom:1rem">PHASE 01 — 2025 Q3</div><div class="sn2">01</div><div class="st2">LINE公式アカウント開設</div><div class="sd2">週1回の新着記事・サークル情報をプッシュ通知。友達登録=早稲田生のインセンティブ（新歓限定コンテンツ解放）。登録時に学年・学部のみ取得。</div></div>
+      <div class="sc2"><div style="font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:var(--red);color:#fff;padding:3px 8px;display:inline-block;margin-bottom:1rem">PHASE 02 — 2025 Q4</div><div class="sn2">02</div><div class="st2">パーソナライズ通知</div><div class="sd2">興味タグ（サークル系・グルメ系・キャリア系）を選択してもらい、関連情報のみ配信。意見箱のLINE版も展開。ユーザーの応答データで記事優先度を決定。</div></div>
+      <div class="sc2"><div style="font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:var(--inv);color:var(--inv-t);padding:3px 8px;display:inline-block;margin-bottom:1rem">PHASE 03 — 2026 Q1</div><div class="sn2">03</div><div class="st2">LINEミニアプリ展開</div><div class="sd2">LINE内でサークル検索・OGOB相談申込・診断ツールが完結。早稲田のSSO（学生証連携）でログイン。ブラウザを開かずに利用可能な体験を実現。</div></div>
+      <div class="sc2"><div style="font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:var(--inv);color:var(--inv-t);padding:3px 8px;display:inline-block;margin-bottom:1rem">PHASE 04 — 2026 Q2+</div><div class="sn2">04</div><div class="st2">AIチャットボット統合</div><div class="sd2">「早稲田のおすすめランチは？」「就活の相談がしたい」などLINEトークでAIが回答。ワセハックのコンテンツをRAGで活用した早稲田専用AIアシスタントを実現。</div></div>
+    </div>
+    <div style="font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem">COLLECTED DATA & PURPOSE</div>
+    <div style="border:1px solid var(--line2);margin-bottom:3rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line2);background:var(--paper2)">
+        <div style="padding:.8rem 1.2rem;font-family:var(--fm);font-size:10px;color:var(--ink3);border-right:1px solid var(--line2)">取得データ</div>
+        <div style="padding:.8rem 1.2rem;font-family:var(--fm);font-size:10px;color:var(--ink3);border-right:1px solid var(--line2)">利用目的</div>
+        <div style="padding:.8rem 1.2rem;font-family:var(--fm);font-size:10px;color:var(--ink3)">保持期間</div>
+      </div>
+      <div id="data-table"></div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="bpri" onclick="goPage('privacy')">プライバシーポリシーを読む →</button>
+      <button class="bghost" onclick="goPage('home')">← ホームに戻る</button>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-privacy">
+  <section class="sec">
+    <div class="shd"><div class="snum">― P</div><div><div class="sk">LEGAL DOCUMENT</div><div class="st">プライバシーポリシー</div></div></div>
+    <div class="priv" id="privacy-content" style="max-width:780px"></div>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="bghost" onclick="goPage('home')">← ホームに戻る</button>
+      <button class="bghost" onclick="goPage('line-strategy')">LINE戦略</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// ═══ DATA ═══
+var CIRCLES=[
+{id:1,name:"早稲田祭運営スタッフ",type:"学園祭 / 企画系",ico:"🎪",tags:["企画系","真剣系","OB繋がり"],desc:"早稲田大学最大の学園祭「早稲田祭」を学生主体で運営。約300名が参加し、年間総動員数10万人超。企画・渉外・広報・会計など多彩な役割がある。",members:300,founded:1966,activity:"週2〜3回・大学会議室",vibe:"本気でイベントを作りたい人向け。就職活動でも高評価される経験が積める。",recruit:"春のみ（選考あり）",hot:true},
+{id:2,name:"早稲田大学雄弁会",type:"弁論 / 伝統系",ico:"🎙️",tags:["真剣系","OB繋がり","伝統"],desc:"1902年創立。政財界・法曹界に多数のOBを輩出する日本最古の学生弁論団体。弁論・討論を通じて論理的思考と表現力を鍛える。",members:60,founded:1902,activity:"週2回・14号館",vibe:"硬派な雰囲気。OB・OGネットワークは圧巻。本気で成長したい人向け。",recruit:"春のみ（面接あり）",hot:true},
+{id:3,name:"早稲田大学応援部",type:"体育会系 / 伝統系",ico:"📣",tags:["スポーツ","真剣系","伝統","体育会系"],desc:"チアリーダー・吹奏楽団・リーダー部から成る総合応援組織。早慶戦など伝統行事を彩る、体育会系の花形。",members:120,founded:1925,activity:"週4〜5回・戸山キャンパス",vibe:"体育会系の厳しさあり。でも仲間意識は圧倒的。卒業後も繋がれる絆が生まれる。",recruit:"春新歓のみ",hot:true},
+{id:4,name:"AIESEC早稲田",type:"国際系 / ビジネス系",ico:"🌏",tags:["インカレ","英語","ビジネス","真剣系"],desc:"世界最大の学生団体AIESECの早稲田支部。海外インターンシップ派遣・受け入れ、グローバルリーダーシップ育成プログラムを運営。",members:80,activity:"週2回＋プロジェクト",vibe:"グローバル志向の仲間と刺激しあえる。英語力・ビジネス力が急成長する。",recruit:"春・秋（選考あり）",hot:true},
+{id:5,name:"早稲田大学軽音楽部",type:"音楽系",ico:"🎸",tags:["文化系","音楽","兼サーOK"],desc:"バンド活動を中心とした音楽系サークル。年5回以上のライブ、学祭ライブなどが充実。ジャンルはロック・ポップス・ジャズと幅広い。",members:200,activity:"週2〜3回・学生会館スタジオ",vibe:"ゆるめ〜本気まで幅広い。初心者でも始めやすく、バンドメンバーも見つけやすい。",recruit:"随時",hot:false},
+{id:6,name:"Waseda Model UN",type:"英語 / 国際系",ico:"🌐",tags:["インカレ","英語","真剣系"],desc:"模擬国連サークル。英語でのディベート・交渉を通じてグローバルな社会課題に向き合う。全国大会・国際大会への参加実績あり。",members:70,activity:"週2回・8号館",vibe:"英語力と論理思考が磨かれる。外資・官僚志望の先輩が多い。",recruit:"春・秋",hot:false},
+{id:7,name:"早稲田大学奇術研究会",type:"文化系 / パフォーマンス",ico:"🎩",tags:["文化系","ゆるめ","パフォーマンス"],desc:"マジック（奇術）を研究・披露するサークル。早稲田祭での公演は毎年大人気。技術習得から舞台演出まで幅広く活動する。",members:45,founded:1948,activity:"週2回・学生会館",vibe:"個性的な人が多いがとても仲が良い。初心者でも先輩が丁寧に教えてくれる。",recruit:"随時",hot:false},
+{id:8,name:"早稲田大学写真研究会",type:"文化系 / 写真",ico:"📷",tags:["文化系","ゆるめ","芸術"],desc:"写真撮影・現像・展示を行う伝統ある写真サークル。年1回の展示会は注目度が高い。フィルム・デジタル両方を扱う本格派。",members:50,founded:1955,activity:"週1〜2回・暗室・撮影会",vibe:"写真好きが集まる真剣かつ穏やかな空間。作品展に向けて切磋琢磨する。",recruit:"春・秋随時",hot:false},
+{id:9,name:"早稲田起業家サークル NEXT",type:"ビジネス系 / 起業",ico:"💼",tags:["ビジネス","真剣系","OB繋がり"],desc:"実際の事業立ち上げを目指す起業家育成サークル。現役起業家OBが多数在籍し、ビジネスコンテスト出場・プロダクト開発を行う。",members:40,activity:"週2回＋プロジェクト",vibe:"尖った人が集まる。失敗を恐れない文化。外銀・コンサル志望も多い。",recruit:"随時（書類＋面接）",hot:true},
+{id:10,name:"早稲田大学漫画研究会",type:"文化系 / 創作",ico:"📚",tags:["文化系","ゆるめ","創作","兼サーOK"],desc:"漫画・イラスト・小説など創作活動を行うサークル。早稲田祭での同人誌頒布や、定期的な合評会が活動の核。",members:80,founded:1958,activity:"週1回・共同スペース",vibe:"創作好きが自由に活動できる空間。プロ志望からゆる同人活動まで多様。",recruit:"随時",hot:false},
+{id:11,name:"早稲田大学ESS",type:"英語 / 文化系",ico:"🗣️",tags:["英語","インカレ","真剣系"],desc:"ディベート・スピーチ・ドラマの3セクションからなる英語サークル。全国大会での実績多数。英語力の実践的向上を目指す。",members:100,founded:1949,activity:"週2〜3回・各セクション別",vibe:"真剣に英語を鍛えたい人向け。外資・大手就職率が高い。",recruit:"春・秋（面接あり）",hot:true},
+{id:12,name:"早稲田フットサルサークル GOAL",type:"スポーツ / ゆるめ",ico:"⚽",tags:["スポーツ","ゆるめ","インカレ","兼サーOK"],desc:"フットサルをゆるく楽しむことを目的としたサークル。他大学との交流戦、合宿も充実。サッカー経験問わず誰でも歓迎。",members:70,activity:"週2回・早稲田フットサルコート",vibe:"とにかく楽しむことが第一。アフターも盛り上がる。初心者でも絶対に楽しめる。",recruit:"随時",hot:false}
+];
+var CTAGS=["すべて","インカレ","英語","スポーツ","文化系","ゆるめ","真剣系","ビジネス","兼サーOK","伝統","体育会系","音楽"];
+var ARTICLES=[
+{id:1,cat:"ランチ",ico:"🍜",title:"早稲田名物・三朝庵のラーメンを食べてみた【昭和4年創業の老舗】",desc:"昭和4年創業、早稲田に通う学生なら一度は訪れたい老舗。名物のラーメンと天ぷら蕎麦を実食レポ。",date:"2025/04/02",likes:412},
+{id:2,cat:"ランチ",ico:"🍛",title:"カレーの市民アルバ 早稲田店は本当にコスパ最強か？",desc:"早稲田の学生に長年愛されるスパイスカレー。定番メニューからかけ合わせまで完全ガイド。",date:"2025/03/28",likes:335},
+{id:3,cat:"カフェ",ico:"☕",title:"高田馬場の老舗純喫茶「茶亭羽當」で過ごす午後",desc:"1969年創業の純喫茶。昔ながらの空間で集中して作業したい人にぴったりの穴場スポット。",date:"2025/03/25",likes:278},
+{id:4,cat:"晩ご飯",ico:"🍖",title:"高田馬場「龍朋」は本当に学生の聖地か？実食レポ",desc:"高田馬場で40年以上続く老舗中華料理店。ボリューム満点のチャーハンは必食。",date:"2025/03/20",likes:298},
+{id:5,cat:"ランチ",ico:"🍱",title:"早稲田大学生協食堂を全部食べた【全キャンパス比較】",desc:"本キャン・戸山・理工の学食を全部制覇。値段・ボリューム・味を徹底比較した完全ガイド。",date:"2025/03/18",likes:367},
+{id:6,cat:"バイト",ico:"💰",title:"早稲田生に人気のバイト5選【時給1500円超あり】",desc:"実際に働いた先輩のリアルな声をもとに、早稲田生に特におすすめなバイトを5つ厳選。",date:"2025/03/15",likes:201},
+{id:7,cat:"スーパー",ico:"🛒",title:"一人暮らし必見！早稲田・高田馬場のスーパー完全比較",desc:"西友・まいばすけっと・OKストアを価格・品揃え・距離で徹底比較。自炊派必読。",date:"2025/03/12",likes:156},
+{id:8,cat:"カフェ",ico:"🌿",title:"コンセント完備！早稲田周辺の作業向きカフェ7選",desc:"Wi-Fi完備で長居できるカフェを厳選。テスト前の追い込みにも使える場所を紹介。",date:"2025/03/08",likes:244},
+{id:9,cat:"観光スポット",ico:"🗼",title:"早稲田から30分以内で行ける週末スポット【デート向き】",desc:"神楽坂・神宮外苑・代々木公園など、早稲田から電車で行ける週末おでかけスポットまとめ。",date:"2025/03/05",likes:189},
+{id:10,cat:"晩ご飯",ico:"🍣",title:"高田馬場の居酒屋ガイド【新歓・サークル飲みに使える】",desc:"新歓・サークルの飲み会で使える高田馬場の居酒屋を価格帯別に紹介。幹事必見。",date:"2025/03/01",likes:223}
+];
+var ACATS=["すべて","ランチ","晩ご飯","カフェ","スーパー","バイト","観光スポット"];
+var OGOBS=[
+{id:1,name:"山田 隆史",av:"👨‍💼",cvr:"#3a0008",co:"Google Japan — シニアPM",dept:"商学部",grad:"2019年卒",
+quote:"早稲田での失敗を恐れない精神が今の自分を作った。サークルで学んだ交渉術は今もGoogleで生きています。",
+career:[{y:"2015",t:"早稲田大学商学部入学"},{y:"2016",t:"早稲田祭運営スタッフ渉外局参加"},{y:"2017",t:"シリコンバレースタートアップインターン（AIESEC経由）"},{y:"2018",t:"Google Summer Internship 東京オフィス"},{y:"2019",t:"Google Japan新卒入社"},{y:"2022",t:"プロダクトマネージャーに昇格"}],
+student:"早稲田祭運営スタッフで渉外を担当し、スポンサー企業との折衝を経験。この経験がビジネスの基礎になった。",
+msg:"1年生のうちから本物の経験を積んでほしい。授業だけでは得られない何かが、早稲田の課外活動には詰まっています。"},
+{id:2,name:"鈴木 彩花",av:"👩‍💼",cvr:"#002440",co:"McKinsey & Company — コンサルタント",dept:"政治経済学部",grad:"2020年卒",
+quote:"就活を早く始めるほど選択肢は増える。でも大学生活を楽しむことを忘れないで。両立は絶対できます。",
+career:[{y:"2016",t:"早稲田大学政治経済学部入学"},{y:"2017",t:"Waseda ESSディベートセクション参加"},{y:"2018",t:"ESSキャプテン就任・全国大会優勝"},{y:"2018",t:"McKinsey 3年次インターン参加"},{y:"2020",t:"McKinsey & Company新卒入社（東京オフィス）"}],
+student:"ESSのディベートで論理的思考と英語力を徹底的に磨いた。3年次のインターンで出会ったメンターが今もキャリアの相談相手。",
+msg:"早稲田にはすごい人がたくさんいる。その環境を最大限使い倒すべき。自分から動かないと何も始まりません。"},
+{id:3,name:"田中 蓮",av:"👨‍🚀",cvr:"#1a0a00",co:"Tier IV — 共同創業者 / CTO",dept:"理工学部（情報理工学科）",grad:"2018年卒",
+quote:"起業仲間は早稲田で見つけた。今の会社の共同創業者3人は全員早稲田の同期。人脈は最強の資産です。",
+career:[{y:"2014",t:"早稲田大学理工学部入学"},{y:"2015",t:"早稲田起業家サークルNEXT参加"},{y:"2016",t:"在学中に最初の法人設立（失敗）"},{y:"2017",t:"自動運転系スタートアップでエンジニアインターン"},{y:"2018",t:"卒業と同時にTier IV共同創業"},{y:"2023",t:"シリーズCラウンド完了（累計調達100億超）"}],
+student:"理工学部でプログラミングを学びながら、起業家サークルでビジネスの基礎を同時習得。失敗した最初の起業が今の自分の糧になっている。",
+msg:"失敗していい。早稲田にいる間に思い切り失敗しておけ。社会に出てから失敗するよりはるかに安い授業料です。"}
+];
+var EVENTS=[
+{m:"MAY",d:"15",title:"新1年生交流会 2025 Spring",place:"早稲田キャンパス 11号館",cap:"80名",tag:"交流"},
+{m:"MAY",d:"28",title:"先輩に聞く！サークル選び相談会",place:"大学会議室（戸山キャンパス）",cap:"30名",tag:"相談"},
+{m:"JUN",d:"12",title:"キャリア探索ナイト Vol.3",place:"オンライン（Zoom）",cap:"100名",tag:"キャリア"},
+{m:"JUL",d:"5",title:"早稲田グルメ探検ツアー",place:"早稲田・高田馬場エリア",cap:"20名",tag:"グルメ"},
+{m:"JUL",d:"20",title:"外資就活 完全対策セミナー",place:"早稲田キャンパス 8号館",cap:"60名",tag:"就活"}
+];
+var CAREER_EVENTS=[
+{m:"MAY",d:"15",title:"OGOBとの交流会 Spring 2025",place:"早稲田キャンパス 11号館",cap:"80名"},
+{m:"JUN",d:"1",title:"就活キックオフセミナー",place:"オンライン（Zoom）",cap:"100名"},
+{m:"JUN",d:"20",title:"起業家OBパネルディスカッション",place:"大隈会館 会議室",cap:"30名"},
+{m:"JUL",d:"5",title:"外資就活 完全対策ワークショップ",place:"早稲田キャンパス 7号館",cap:"40名"}
+];
+var INTERNS=[
+{co:"LINE（LINEヤフー）",logo:"💬",title:"エンジニアリングインターン（サマー）",type:"エンジニア",period:"2025年8〜9月",loc:"東京・渋谷",dl:"2025/06/30",hot:true},
+{co:"リクルート",logo:"🔴",title:"ビジネス職インターン（1Day〜）",type:"ビジネス",period:"随時",loc:"東京・千代田区",dl:"随時受付",hot:true},
+{co:"DeNA",logo:"🎮",title:"データサイエンスインターン",type:"エンジニア",period:"2025年9月",loc:"東京・渋谷",dl:"2025/07/15",hot:false},
+{co:"SMBC日興証券",logo:"🏦",title:"投資銀行部門インターンシップ",type:"金融",period:"2025年8〜9月",loc:"東京・千代田区",dl:"2025/06/15",hot:true},
+{co:"P&G Japan",logo:"🌀",title:"マーケティングインターン",type:"マーケティング",period:"2025年8月",loc:"東京・港区",dl:"2025/07/01",hot:false},
+{co:"McKinsey Tokyo",logo:"⚡",title:"ビジネスアナリスト インターン",type:"コンサル",period:"2025年夏",loc:"東京・丸の内",dl:"2025/05/31",hot:true}
+];
+var DATA_ROWS=[
+["LINEユーザーID","通知配信・アカウント管理","LINE連携解除まで"],
+["学年・学部（任意）","コンテンツパーソナライズ","登録期間中"],
+["興味タグ（任意）","関連情報の選別配信","変更・削除可"],
+["タップ・閲覧ログ","UX改善・人気コンテンツ把握","1年間（匿名集計後削除）"],
+["意見箱への投稿内容","サービス改善・コンテンツ企画","月次分析後、匿名化して保管"]
+];
+
+// ── 早稲田診断 ──
+var WQ=[
+{t:"大学入学後、まず何をしたい？",o:["サークルを複数掛け持ちして全力で楽しむ","将来を見据えてインターンや資格に注力する","友達をたくさん作って充実した毎日を送る","自分のペースで勉強・趣味に打ち込む","社会課題に向き合って行動したい"]},
+{t:"サークルを選ぶとき一番大事にすること？",o:["就活やキャリアに役立つかどうか","仲間との熱量や本気度","ゆるく楽しめるかどうか","希少性や権威性（OBなど）","自分の個性や作品を表現できるか"]},
+{t:"理想の週末は？",o:["友達と高田馬場で食べ歩き","図書館で勉強・自己投資","OBOGのイベントに参加","のんびり家で創作や趣味","インターンや社会活動に参加"]},
+{t:"SNSで一番よく投稿するのは？",o:["遊びや旅の写真","考えたことや学んだこと","サークルやイベントの様子","創作・アート・写真","ほぼ投稿しない"]},
+{t:"10年後の自分は？",o:["大企業でリーダー職","起業して自分の会社を経営","グローバルに活躍する専門家","クリエイターや表現者","社会課題を解決する仕事をしている"]}
+];
+var WS=[ [[3,0,1,1,0],[0,3,0,1,1],[1,0,3,0,1],[0,1,0,3,1],[1,1,0,0,3]], [[0,3,0,2,0],[1,1,3,0,0],[0,0,0,3,1],[3,0,0,1,0],[0,1,0,0,3]], [[1,0,3,1,0],[0,3,0,1,0],[3,0,0,0,1],[0,0,0,3,1],[1,1,0,0,3]], [[2,0,2,1,0],[0,2,0,0,1],[2,0,2,0,0],[0,0,0,3,0],[0,0,0,0,1]], [[0,3,0,1,1],[3,0,0,1,1],[0,1,3,0,1],[0,0,0,3,0],[1,1,1,0,3]] ];
+var WT=[
+{name:"エンターテイナー型",ico:"🎉",desc:"人を楽しませることが大好きな早稲田生。サークルや行事に全力投球し、友人ネットワークが広い。人生を謳歌するタイプ。",spots:[{cat:"おすすめサークル",name:"早稲田祭運営スタッフ",note:"早稲田最大のイベントを作る快感"},{cat:"行きたい場所",name:"高田馬場の飲み屋街",note:"友達づくりの最前線"},{cat:"バイト",name:"イベントスタッフ・接客系",note:"コミュ力が活かせる"},{cat:"先輩OB",name:"広告・メディア業界が多い",note:"人との繋がりが財産に"}]},
+{name:"アンビシャス型",ico:"🔥",desc:"高い目標に向かってひたむきに努力する早稲田生。就活やインターンへの意識が高く、自己成長にストイック。",spots:[{cat:"おすすめサークル",name:"雄弁会・AIESEC",note:"本気の環境が成長を加速"},{cat:"行きたい場所",name:"大学図書館・自習室",note:"集中できる空間"},{cat:"バイト",name:"インターン・塾講師",note:"キャリアに直結"},{cat:"先輩OB",name:"コンサル・外資系が多い",note:"早稲田発キャリアの王道"}]},
+{name:"ソーシャル型",ico:"🌸",desc:"人と繋がることを何より大切にする早稲田生。飲み会もゼミも友人づくりのチャンスにする社交の天才。",spots:[{cat:"おすすめサークル",name:"軽音楽部・フットサル系",note:"仲間と楽しむ系が◎"},{cat:"行きたい場所",name:"早稲田周辺のカフェ",note:"友達とゆっくり話せる"},{cat:"バイト",name:"飲食店・イベント",note:"友達が増えやすい"},{cat:"先輩OB",name:"人事・営業系が多い",note:"コミュ力が武器になる"}]},
+{name:"クリエイター型",ico:"🎨",desc:"自分の世界を持つ個性派早稲田生。写真・音楽・デザインなど表現活動に情熱を注ぐ。独自の審美眼を持つ。",spots:[{cat:"おすすめサークル",name:"写真研究会・漫画研究会",note:"創作のプロが揃う"},{cat:"行きたい場所",name:"茶亭羽當（純喫茶）",note:"創作がはかどる老舗喫茶"},{cat:"バイト",name:"デザイン・映像制作",note:"スキルが実績になる"},{cat:"先輩OB",name:"電通・博報堂・映像系",note:"クリエイティブの最前線"}]},
+{name:"チェンジメイカー型",ico:"🌍",desc:"社会をよくしたいという強い意志を持つ早稲田生。NPOやソーシャルビジネスへの関心が高く、行動力がある。",spots:[{cat:"おすすめサークル",name:"AIESEC・Model UN",note:"世界で活躍するための登竜門"},{cat:"行きたい場所",name:"早稲田大学図書館",note:"知識が行動の根拠になる"},{cat:"バイト",name:"NPOインターン・教育系",note:"意義のある経験が積める"},{cat:"先輩OB",name:"政治家・外交官・NGO",note:"早稲田発の社会変革者たち"}]},
+{name:"マイペース型",ico:"📖",desc:"自分のリズムを守り、深く学ぶことを好む早稲田生。表面的な忙しさより、本質を追い求めるタイプ。",spots:[{cat:"おすすめサークル",name:"写真研究会・奇術研究会",note:"自分のペースで深められる"},{cat:"行きたい場所",name:"図書館・カフェ",note:"一人でも充実した時間を"},{cat:"バイト",name:"塾講師・図書館スタッフ",note:"知的好奇心が活かせる"},{cat:"先輩OB",name:"研究職・専門職が多い",note:"じっくり積み上げる強みがある"}]}
+];
+var wAs=[],wSt=0;
+function startW(){wAs=[];wSt=0;renderWQ();}
+function renderWQ(){
+  var b=document.getElementById("wp-bar");
+  if(b)b.style.width=Math.round(wSt/WQ.length*100)+"%";
+  if(wSt>=WQ.length){showWR();return;}
+  var q=WQ[wSt];
+  var oh="";
+  for(var i=0;i<q.o.length;i++){oh+='<button class="qopt" onclick="pickW('+i+')">'+q.o[i]+'</button>';}
+  var el=document.getElementById("wp-content");
+  if(el)el.innerHTML='<div class="qcard"><div class="qhead"><div class="qnum">Q'+(wSt+1)+' / '+WQ.length+'</div><div class="qtxt">'+q.t+'</div></div><div class="qopts">'+oh+'</div></div>';
+}
+function pickW(i){wAs.push(i);wSt++;renderWQ();}
+function showWR(){
+  var b=document.getElementById("wp-bar");if(b)b.style.width="100%";
+  var sc=WT.map(function(){return 0;});
+  wAs.forEach(function(a,q){if(WS[q]&&WS[q][a])WS[q][a].forEach(function(v,t){sc[t]+=v;});});
+  var best=0;sc.forEach(function(v,i){if(v>sc[best])best=i;});
+  var t=WT[best];
+  var sh="";
+  t.spots.forEach(function(s){sh+='<div class="spit"><div class="spcat">'+s.cat+'</div><div class="spn">'+s.name+'</div><div class="spno">'+s.note+'</div></div>';});
+  var el=document.getElementById("wp-content");
+  if(!el)return;
+  el.innerHTML='<div class="rw"><div class="rbanner"><div class="rico">'+t.ico+'</div><div class="rtype">あなたのタイプは</div><div class="rname">'+t.name+'</div><div class="rdesc">'+t.desc+'</div></div><div class="rbody"><div style="font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem">おすすめ情報</div><div class="rspots">'+sh+'</div><button class="rbtn" onclick="startW()">もう一度診断する</button><button class="rbtn" onclick="goPage(\'circles\')">サークルを探す →</button></div></div>';
+}
+
+// ── サークル診断 ──
+var CQ=[
+{t:"大学生活で一番大事にしたいことは？",o:["楽しむこと・仲間をつくること","成長・スキルアップ","社会や世界への貢献","自己表現・創作","キャリア・将来の武器"]},
+{t:"活動の頻度はどのくらいが理想？",o:["週1〜2回でゆるく","週3〜4回で本気で","毎日でも構わない","プロジェクトベースで不定期","週末だけ"]},
+{t:"どんな環境が好き？",o:["和気あいあいとした雰囲気","ガチで切磋琢磨する環境","多様な人と交わる国際的な環境","少人数で深く関わる環境","自由で個性を尊重する環境"]},
+{t:"活動してみたい分野は？",o:["スポーツ・身体を動かすこと","言語・ディスカッション・プレゼン","芸術・音楽・創作","ビジネス・起業・社会課題","文化祭・イベント企画"]},
+{t:"将来の夢に近いのは？",o:["みんなに愛される仕事","専門職・研究者・外資系","世界を舞台に活躍","クリエイター・表現者","起業家・リーダー"]}
+];
+var CS=[ [[3,0,0,0,1],[0,2,1,0,1],[0,0,3,0,0],[0,0,0,3,0],[2,1,0,0,1]], [[3,0,0,0,1],[0,2,2,0,0],[0,3,0,0,0],[0,0,0,2,1],[0,0,3,0,1]], [[2,0,0,0,2],[0,2,0,1,1],[0,0,3,0,0],[0,0,0,3,0],[0,1,0,0,3]], [[0,0,0,0,3],[0,3,0,1,0],[0,0,3,0,0],[0,0,0,3,0],[3,0,0,0,1]], [[1,0,0,0,2],[0,2,2,0,0],[0,0,0,3,0],[0,0,3,0,0],[0,0,0,0,3]] ];
+var CT=[
+{name:"スポーツ・アクティブ系",ico:"⚽",desc:"身体を動かしながら仲間とつながることが得意なあなたに最適。フットサル・アルティメット・ラクロスなど選択肢多数。",rec:"早稲田フットサルサークルGOAL・早稲田大学応援部",spots:[{cat:"まず見て",name:"フットサルサークルGOAL",note:"初心者歓迎のゆるめ系"},{cat:"ガチ系なら",name:"早稲田体育会系各部",note:"本気でスポーツをやりたいなら"}]},
+{name:"英語・ディスカッション系",ico:"🗣️",desc:"論理的思考と英語力を磨きながら成長したいあなたに最適。社会課題にも向き合えるサークルが揃っています。",rec:"Waseda ESS・Waseda Model UN・早稲田雄弁会",spots:[{cat:"まず見て",name:"Waseda ESS",note:"ディベート・スピーチ・ドラマ3部門"},{cat:"国際系なら",name:"AIESEC早稲田",note:"海外インターンも経験できる"}]},
+{name:"音楽・芸術・創作系",ico:"🎨",desc:"自分の感性と表現力を活かしたいあなたに最適。じっくりと作品をつくりあげるプロセスを楽しめます。",rec:"早稲田大学軽音楽部・写真研究会・漫画研究会・奇術研究会",spots:[{cat:"音楽好きなら",name:"早稲田軽音楽部",note:"バンド組めてライブもある"},{cat:"ビジュアル系なら",name:"写真研究会・漫画研究会",note:"作品展示あり"}]},
+{name:"ビジネス・起業系",ico:"💼",desc:"将来の起業やキャリアに向けて今から動き出したいあなたに最適。リアルなビジネス経験が積める環境があります。",rec:"早稲田起業家サークルNEXT・AIESEC早稲田",spots:[{cat:"起業したいなら",name:"早稲田起業家サークルNEXT",note:"OB起業家も多数在籍"},{cat:"就活も視野なら",name:"AIESEC早稲田",note:"グローバルキャリアへの足がかり"}]},
+{name:"イベント・企画系",ico:"🎪",desc:"仲間と一緒に何かを作り上げることが好きなあなたに最適。早稲田の大きなイベントを動かす経験は唯一無二です。",rec:"早稲田祭運営スタッフ・各学部祭実行委員会",spots:[{cat:"絶対おすすめ",name:"早稲田祭運営スタッフ",note:"10万人を動かす経験"},{cat:"こちらも",name:"各種学部祭実行委員会",note:"より小規模から始めたい人向け"}]}
+];
+var cAs=[],cSt=0;
+function startC(){cAs=[];cSt=0;renderCQ();}
+function renderCQ(){
+  var b=document.getElementById("cp-bar");
+  if(b)b.style.width=Math.round(cSt/CQ.length*100)+"%";
+  if(cSt>=CQ.length){showCR();return;}
+  var q=CQ[cSt];
+  var oh="";
+  for(var i=0;i<q.o.length;i++){oh+='<button class="qopt" onclick="pickC('+i+')">'+q.o[i]+'</button>';}
+  var el=document.getElementById("cp-content");
+  if(el)el.innerHTML='<div class="qcard"><div class="qhead"><div class="qnum">Q'+(cSt+1)+' / '+CQ.length+'</div><div class="qtxt">'+q.t+'</div></div><div class="qopts">'+oh+'</div></div>';
+}
+function pickC(i){cAs.push(i);cSt++;renderCQ();}
+function showCR(){
+  var b=document.getElementById("cp-bar");if(b)b.style.width="100%";
+  var sc=CT.map(function(){return 0;});
+  cAs.forEach(function(a,q){if(CS[q]&&CS[q][a])CS[q][a].forEach(function(v,t){sc[t]+=v;});});
+  var best=0;sc.forEach(function(v,i){if(v>sc[best])best=i;});
+  var t=CT[best];
+  var sh="";
+  t.spots.forEach(function(s){sh+='<div class="spit"><div class="spcat">'+s.cat+'</div><div class="spn">'+s.name+'</div><div class="spno">'+s.note+'</div></div>';});
+  var el=document.getElementById("cp-content");
+  if(!el)return;
+  el.innerHTML='<div class="rw"><div class="rbanner"><div class="rico">'+t.ico+'</div><div class="rtype">あなたに合うジャンルは</div><div class="rname">'+t.name+'</div><div class="rdesc">'+t.desc+'</div></div><div class="rbody"><div style="font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:6px">おすすめサークル</div><div style="font-size:13px;color:var(--ink2);margin-bottom:1.2rem;line-height:1.7;font-weight:300">'+t.rec+'</div><div class="rspots">'+sh+'</div><button class="rbtn" onclick="startC()">もう一度診断する</button><button class="rbtn" onclick="goPage(\'circles\')">サークルを探す →</button></div></div>';
+}
+
+// ═══ OPINION BOX ═══
+async function submitOpinion(){
+  var cat=document.getElementById("op-cat").value;
+  var name=document.getElementById("op-name").value.trim()||"匿名";
+  var text=document.getElementById("op-text").value.trim();
+  if(!text){alert("意見・要望を入力してください。");return;}
+  var op={id:Date.now(),cat:cat,name:name,text:text,ts:new Date().toLocaleDateString("ja-JP")};
+  var ops=[];
+  try{var r=await window.storage.get("wasehack_opinions");if(r)ops=JSON.parse(r.value);}catch(e){ops=[];}
+  ops.unshift(op);
+  await window.storage.set("wasehack_opinions",JSON.stringify(ops));
+  document.getElementById("op-text").value="";
+  document.getElementById("op-name").value="";
+  renderOpinionList();
+  showToast("意見を送信しました！ありがとうございます。");
+}
+async function renderOpinionList(){
+  var wrap=document.getElementById("opinion-list-wrap");if(!wrap)return;
+  var ops=[];
+  try{var r=await window.storage.get("wasehack_opinions");if(r)ops=JSON.parse(r.value);}catch(e){ops=[];}
+  if(!ops.length){wrap.innerHTML='<div style="padding:2rem;text-align:center;font-family:var(--fm);font-size:10px;color:var(--ink3);border-top:1px solid var(--line2)">— まだ意見が投稿されていません —</div>';renderMonthlyStatus([]);return;}
+  var h='<div style="padding:.8rem 2rem;border-top:1px solid var(--line2);background:var(--paper2);font-family:var(--fm);font-size:10px;color:var(--ink3);letter-spacing:1px">'+ops.length+' OPINIONS SUBMITTED</div>';
+  ops.forEach(function(op){h+='<div class="opitem"><span class="opcb">'+op.cat+'</span><div><div class="optxt">'+esc(op.text)+'</div><div class="opmeta">'+op.name+' · '+op.ts+'</div></div></div>';});
+  wrap.innerHTML=h;
+  renderMonthlyStatus(ops);
+}
+function renderMonthlyStatus(ops){
+  var el=document.getElementById("monthly-status");if(!el)return;
+  var now=new Date();
+  var lastDay=new Date(now.getFullYear(),now.getMonth()+1,0);
+  var daysLeft=lastDay.getDate()-now.getDate();
+  var isEnd=(daysLeft<=3);
+  if(!ops.length){el.innerHTML='<div class="mlock"><div class="mlt">意見がまだありません</div><div class="mld">意見が投稿されると、月末にAIが分析します。</div></div>';return;}
+  if(isEnd){
+    el.innerHTML='<div class="mlock" style="border-color:var(--red);background:var(--red-pale)"><div style="font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">MONTH-END ANALYSIS</div><div class="mdays">月末です</div><div class="mld">'+ops.length+'件の意見が集まりました。AIで分析・整理します。</div><button class="bpri" onclick="runAnalysis()">AIで月末分析を実行 →</button></div>';
+  }else{
+    el.innerHTML='<div class="mlock"><div class="mlt">月末AI分析まで</div><div class="mdays">あと '+daysLeft+' 日</div><div class="mld">現在 '+ops.length+' 件の意見が集まっています。月末（毎月最終3日間）にAIが一括分析します。</div><div style="margin-top:1rem"><button class="bghost" style="font-size:11px;height:36px" onclick="runAnalysis()">▶ デモ実行（管理者）</button></div></div>';
+  }
+}
+async function runAnalysis(){
+  var ops=[];
+  try{var r=await window.storage.get("wasehack_opinions");if(r)ops=JSON.parse(r.value);}catch(e){}
+  if(!ops.length){alert("分析する意見がありません。");return;}
+  var box=document.getElementById("analysis-box");
+  var body=document.getElementById("analysis-body");
+  var dateEl=document.getElementById("analysis-date");
+  if(!box||!body)return;
+  box.style.display="block";
+  body.innerHTML='<div class="ald">AIが意見を分析中…（数秒かかります）</div>';
+  if(dateEl)dateEl.textContent=new Date().toLocaleDateString("ja-JP")+" 実行";
+  var opText=ops.map(function(o,i){return (i+1)+". ["+o.cat+"] "+o.text;}).join("\n");
+  var prompt="以下はワセハック（早稲田大学生向け情報サイト）に寄せられた意見・要望です。\n\n"+opText+"\n\n以下の形式でJSONのみ（コードブロックなし）で返してください。\n{\"themes\":[{\"name\":\"テーマ名（10字以内）\",\"count\":件数,\"summary\":\"1〜2文の説明\"}],\"top_requests\":[\"最優先の要望1\",\"最優先の要望2\",\"最優先の要望3\"],\"content_ideas\":[{\"type\":\"記事|機能|イベント\",\"title\":\"タイトル\",\"desc\":\"説明30字程度\"}]}\nthemesは3〜5個、content_ideasは3〜4個生成してください。";
+  try{
+    var res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    var data=await res.json();
+    var raw=data.content.filter(function(x){return x.type==="text";}).map(function(x){return x.text;}).join("");
+    var parsed;
+    try{parsed=JSON.parse(raw.replace(/```json|```/g,"").trim());}
+    catch(e){body.innerHTML='<div style="font-size:13px;color:var(--ink2);line-height:1.8;white-space:pre-wrap;font-weight:300">'+esc(raw)+'</div>';return;}
+    renderAnalysis(parsed,ops.length);
+    await window.storage.set("wasehack_last_analysis",JSON.stringify({result:parsed,date:new Date().toISOString(),count:ops.length}));
+  }catch(e){body.innerHTML='<div style="color:var(--red);font-size:13px">エラー: '+esc(e.message)+'</div>';}
+}
+function renderAnalysis(d,total){
+  var body=document.getElementById("analysis-body");if(!body)return;
+  var maxC=d.themes.reduce(function(m,t){return Math.max(m,t.count);},1);
+  var th='<div class="thl">';
+  d.themes.forEach(function(t){
+    var pct=Math.round(t.count/maxC*100);
+    th+='<div class="thi"><div class="thn">'+t.name+'<div style="font-size:11px;color:var(--ink3);font-weight:300;margin-top:2px">'+t.summary+'</div></div><div class="thc">'+t.count+'件</div><div class="thbw"><div class="thb"><div class="thbf" style="width:'+pct+'%"></div></div></div></div>';
+  });
+  th+='</div>';
+  var tp='<div style="border:1px solid var(--line2)">';
+  d.top_requests.forEach(function(r,i){tp+='<div style="padding:.9rem 1.2rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start"><span style="font-family:var(--fm);font-size:10px;color:var(--red);flex-shrink:0">0'+(i+1)+'</span><span style="font-size:13px;color:var(--ink2);font-weight:300">'+r+'</span></div>';});
+  tp+='</div>';
+  var ci='';
+  d.content_ideas.forEach(function(c){ci+='<div class="gcard"><div class="gct">'+c.type+'</div><div class="gctit">'+c.title+'</div><div class="gcd">'+c.desc+'</div></div>';});
+  body.innerHTML='<div class="asec"><div class="astt">THEME ANALYSIS — テーマ別集計（全'+total+'件）</div>'+th+'</div><div class="asec"><div class="astt">TOP REQUESTS — 優先度の高い要望</div>'+tp+'</div><div class="asec"><div class="astt">CONTENT IDEAS — AIが提案するコンテンツ</div>'+ci+'</div>';
+}
+
+// ═══ RENDER HELPERS ═══
+function renderCCard(c){
+  var tags=c.tags.slice(0,3).map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  return '<div class="ccard" onclick="showCDet('+c.id+')">'
+    +'<div class="cch"><div class="ccico">'+c.ico+'</div><div><div class="ccn">'+c.name+'</div><div class="cct">'+c.type+'</div></div>'+(c.hot?'<span class="bhot" style="margin-left:auto;height:fit-content">HOT</span>':'')+'</div>'
+    +'<div class="ccdesc">'+c.desc.slice(0,80)+'…</div>'
+    +'<div class="ccf">'+tags+'<span class="ccmem">'+c.members+'名</span></div></div>';
+}
+function renderACard(a,pg){
+  return '<div class="acard" onclick="showADet('+a.id+')">'
+    +'<span class="aic">'+a.ico+'</span><div class="acat">'+a.cat+'</div>'
+    +'<div class="atit">'+a.title+'</div><div class="adesc">'+a.desc+'</div>'
+    +'<div class="afoot"><span>'+a.date+'</span><span>♥ '+a.likes+'</span></div></div>';
+}
+function renderERow(e){
+  return '<div class="evrow">'
+    +'<div class="evd"><div class="evm">'+e.m+'</div><div class="evday">'+e.d+'</div></div>'
+    +'<div class="evi"><div class="evt">'+e.title+'</div><div class="evmeta"><span>📍 '+e.place+'</span><span>定員 '+e.cap+'</span></div></div>'
+    +(e.tag?'<div class="evbadge">'+e.tag+'</div>':'')+'</div>';
+}
+
+// ═══ PAGES ═══
+var activeCTag="すべて",activeLCat="すべて";
+
+function renderHome(){
+  var items=["CIRCLES 120+","LIFEHACK 300+","OGOB 50+","WASEHACK 2025","早稲田生のための情報プラットフォーム","サークル・グルメ・キャリア"];
+  var d2=items.concat(items);
+  var el=document.getElementById("ticker-a");
+  if(el)el.innerHTML=d2.map(function(i){return '<span class="ti">'+i+'</span>';}).join("");
+  var ha=document.getElementById("home-arts");
+  if(ha)ha.innerHTML=ARTICLES.slice(0,6).map(function(a){return renderACard(a);}).join("");
+  var hc=document.getElementById("home-circles");
+  if(hc)hc.innerHTML=CIRCLES.filter(function(c){return c.hot;}).slice(0,3).map(renderCCard).join("");
+  var he=document.getElementById("home-events");
+  if(he)he.innerHTML=EVENTS.map(renderERow).join("");
+}
+
+function renderCircles(){
+  var te=document.getElementById("ctags");
+  if(te)te.innerHTML=CTAGS.map(function(t){return '<span class="ftg'+(t===activeCTag?" on":"")+'" data-t="'+t+'" onclick="setCTag(this.dataset.t)">'+t+'</span>';}).join("");
+  filterC();
+}
+function setCTag(t){activeCTag=t;renderCircles();}
+function filterC(){
+  var q=(document.getElementById("circ-q")||{value:""}).value.toLowerCase();
+  var g=document.getElementById("circ-grid");if(!g)return;
+  var d=CIRCLES;
+  if(activeCTag!=="すべて")d=d.filter(function(c){return c.tags.indexOf(activeCTag)>=0;});
+  if(q)d=d.filter(function(c){return c.name.toLowerCase().indexOf(q)>=0||c.desc.toLowerCase().indexOf(q)>=0;});
+  g.innerHTML=d.length?d.map(renderCCard).join(""):'<div class="empty">— 該当するサークルが見つかりませんでした —</div>';
+}
+
+function showCDet(id){
+  var c=CIRCLES.filter(function(x){return x.id===id;})[0];if(!c)return;
+  var tags=c.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  var det=document.getElementById("circ-det");if(!det)return;
+  det.innerHTML='<div class="dh"><div class="bb" onclick="goPage(\'circles\')">← サークル一覧</div>'
+    +'<div class="dk">'+c.type+'</div><div class="dtit">'+c.name+'</div>'
+    +'<div class="dmeta"><span>会員数 '+c.members+'名</span>'+(c.founded?'<span>設立 '+c.founded+'年</span>':'')+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem">'+tags+(c.hot?'<span class="bhot">HOT</span>':'')+'</div></div>'
+    +'<div class="db">'
+    +'<div class="ds"><h2>サークル概要</h2><p>'+c.desc+'</p></div>'
+    +'<div class="ds"><h2>活動内容・頻度</h2><p>'+c.activity+'</p></div>'
+    +'<div class="ds"><h2>雰囲気</h2><p>'+c.vibe+'</p></div>'
+    +'<div class="ds"><h2>募集情報</h2><p>'+c.recruit+'</p></div>'
+    +'</div>';
+  goPage("circle-det");
+}
+
+function renderLifehack(){
+  var ce=document.getElementById("lcats");
+  if(ce)ce.innerHTML=ACATS.map(function(c){return '<button class="catb'+(c===activeLCat?" on":"")+'" data-c="'+c+'" onclick="setLCat(this.dataset.c)">'+c+'</button>';}).join("");
+  filterA();
+}
+function setLCat(c){activeLCat=c;renderLifehack();}
+function filterA(){
+  var q=(document.getElementById("art-q")||{value:""}).value.toLowerCase();
+  var g=document.getElementById("art-grid");if(!g)return;
+  var d=ARTICLES;
+  if(activeLCat!=="すべて")d=d.filter(function(a){return a.cat===activeLCat;});
+  if(q)d=d.filter(function(a){return a.title.toLowerCase().indexOf(q)>=0||a.desc.toLowerCase().indexOf(q)>=0;});
+  g.innerHTML=d.length?d.map(function(a){return renderACard(a);}).join(""):'<div class="empty">— 該当する記事が見つかりませんでした —</div>';
+}
+function showADet(id){
+  var a=ARTICLES.filter(function(x){return x.id===id;})[0];if(!a)return;
+  var det=document.getElementById("art-det");if(!det)return;
+  det.innerHTML='<div class="dh"><div class="bb" onclick="goPage(\'lifehack\')">← ライフハック一覧</div>'
+    +'<div class="dk">'+a.cat+'</div><div class="dtit">'+a.ico+' '+a.title+'</div>'
+    +'<div class="dmeta"><span>'+a.date+'</span><span>♥ '+a.likes+'</span></div></div>'
+    +'<div class="db"><div class="ds"><h2>この記事について</h2><p>'+a.desc+'　実際に早稲田大学の学生が体験・リサーチした情報をもとにまとめました。最新情報は各店舗のSNS等でご確認ください。</p></div></div>';
+  goPage("art-det");
+}
+
+function renderCareer(){
+  var og=document.getElementById("ogob-grid");
+  if(og)og.innerHTML=OGOBS.map(function(o){
+    return '<div class="oc" onclick="showODet('+o.id+')">'
+      +'<div class="ocov" style="background:'+o.cvr+'"><div class="oav">'+o.av+'</div></div>'
+      +'<div class="obody"><div class="oname">'+o.name+'</div>'
+      +'<div class="oco2">'+o.co+'</div><div class="odept">'+o.dept+' ／ '+o.grad+'</div>'
+      +'<div class="oq">"'+o.quote+'"</div></div></div>';
+  }).join("");
+  var ce=document.getElementById("career-events");
+  if(ce)ce.innerHTML=CAREER_EVENTS.map(renderERow).join("");
+  var il=document.getElementById("intern-list");
+  if(il)il.innerHTML=INTERNS.map(function(i){
+    return '<div class="irow"><div class="ilogo">'+i.logo+'</div>'
+      +'<div class="ibody"><div class="ico2">'+i.co+'</div>'
+      +'<div class="itit">'+i.title+'</div>'
+      +'<div class="itags"><span class="btype">'+i.type+'</span>'
+      +'<span class="chip">📅 '+i.period+'</span><span class="chip">📍 '+i.loc+'</span>'
+      +(i.hot?'<span style="font-family:var(--fm);font-size:9px;background:var(--inv);color:var(--inv-t);padding:2px 8px">人気</span>':'')
+      +'</div><div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-top:6px">締切: '+i.dl+'</div></div></div>';
+  }).join("");
+}
+function showODet(id){
+  var o=OGOBS.filter(function(x){return x.id===id;})[0];if(!o)return;
+  var tl=o.career.map(function(c){return '<li><strong>'+c.y+'</strong> — '+c.t+'</li>';}).join("");
+  var det=document.getElementById("ogob-det");if(!det)return;
+  det.innerHTML='<div style="height:100px;background:'+o.cvr+'"></div>'
+    +'<div class="db" style="max-width:100%">'
+    +'<div class="bb" onclick="goPage(\'career\')">← キャリアに戻る</div>'
+    +'<div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:2rem;flex-wrap:wrap">'
+    +'<div style="width:72px;height:72px;border:2px solid var(--line2);background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:2rem">'+o.av+'</div>'
+    +'<div><div style="font-family:var(--fs);font-size:1.6rem;font-weight:900;letter-spacing:-.5px">'+o.name+'</div>'
+    +'<div style="font-family:var(--fm);font-size:10px;color:var(--red);margin-top:3px">'+o.co+'</div>'
+    +'<div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-top:2px">'+o.dept+' ／ '+o.grad+'</div></div></div>'
+    +'<div style="padding:1.2rem 1.5rem;border:1px solid var(--line2);border-left:3px solid var(--red);font-style:italic;color:var(--ink2);margin-bottom:2.5rem;font-size:13.5px;line-height:1.8;font-weight:300">"'+o.quote+'"</div>'
+    +'<div class="ds"><h2>キャリアタイムライン</h2><ul class="tl">'+tl+'</ul></div>'
+    +'<div class="ds"><h2>学生時代について</h2><p>'+o.student+'</p></div>'
+    +'<div class="ds"><h2>後輩へのメッセージ</h2><p>'+o.msg+'</p></div>'
+    +'<div style="padding:1.5rem;background:var(--paper2);border:1px solid var(--line2);text-align:center">'
+    +'<div style="font-family:var(--fs);font-size:1.1rem;font-weight:700;margin-bottom:.4rem">この先輩に相談する</div>'
+    +'<p style="font-size:12.5px;color:var(--ink2);margin-bottom:1rem;font-weight:300">'+o.name+'さんに直接メッセージを送ることができます。</p>'
+    +'<button class="bpri">相談を申し込む →</button></div></div>';
+  goPage("ogob-det");
+}
+
+function renderLineStrategy(){
+  var dt=document.getElementById("data-table");if(!dt)return;
+  dt.innerHTML=DATA_ROWS.map(function(r){
+    return '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)">'
+      +'<div style="padding:.8rem 1.2rem;font-size:13px;border-right:1px solid var(--line);font-weight:300;color:var(--ink2)">'+r[0]+'</div>'
+      +'<div style="padding:.8rem 1.2rem;font-size:13px;border-right:1px solid var(--line);font-weight:300;color:var(--ink2)">'+r[1]+'</div>'
+      +'<div style="padding:.8rem 1.2rem;font-size:13px;font-weight:300;color:var(--ink2)">'+r[2]+'</div>'
+      +'</div>';
+  }).join("");
+}
+
+function renderPrivacy(){
+  var el=document.getElementById("privacy-content");if(!el)return;
+  var sections=[
+    {h:"プライバシーポリシー",sub:true,text:"最終更新日：2025年4月1日"},
+    {h:"1. 基本方針",text:"ワセハック（以下「本サービス」）は、ユーザーの個人情報の保護を最重要事項として位置づけ、個人情報保護法その他の関連法規を遵守します。本ポリシーは、本サービスおよびLINE公式アカウント・LINEミニアプリを通じて収集する個人情報の取扱いについて定めるものです。"},
+    {h:"2. 収集する情報",text:"本サービスでは以下の情報を収集することがあります。",items:["【LINE連携時】LINEユーザーID、表示名（取得する場合は事前に同意を取得します）","【任意登録情報】学年、学部・学科、興味タグ、ニックネーム","【行動データ】閲覧ページ、クリックしたコンテンツ、滞在時間（匿名・集計形式）","【投稿内容】意見箱への投稿テキスト（匿名投稿可）","【お問い合わせ】メールアドレス（お問い合わせ時のみ）"]},
+    {h:"3. 利用目的",text:"収集した情報は以下の目的に限り使用します。",items:["サービスの提供・運営・改善","パーソナライズされたコンテンツ・通知の配信","AIによる意見分析とコンテンツ企画（匿名・集計データを使用）","統計データの作成・分析（個人を特定しない形式）","お問い合わせへの対応","法令に基づく対応"]},
+    {h:"4. 第三者提供について",text:"ユーザーの個人情報は、以下の場合を除き第三者に提供しません。①ユーザーの同意がある場合、②法令に基づく開示請求がある場合、③業務委託先への提供（守秘義務契約締結済み）。個人を特定できない統計・集計データは、サービス改善・研究目的に利用することがあります。"},
+    {h:"5. LINEデータの取扱い",text:"LINEを通じて取得した情報は、LINE株式会社のプラットフォームポリシーに準拠して取り扱います。LINEユーザーIDは通知配信のみに使用し、外部サービスへの提供は行いません。ユーザーはいつでもLINE公式アカウントをブロックすることで、情報提供を停止できます。"},
+    {h:"6. データの保持・削除",text:"個人情報は利用目的の達成に必要な期間のみ保持します。LINE連携情報はアカウント削除・ブロック後30日以内に削除します。意見箱の投稿は月次分析後に匿名化処理し、元の文章は90日後に削除します。閲覧ログは1年経過後に匿名集計データのみ保持し、個人識別情報を削除します。"},
+    {h:"7. セキュリティ",text:"個人情報への不正アクセス・漏洩・改ざんを防ぐため、SSL/TLS暗号化通信、アクセス権限の適切な管理、定期的なセキュリティ監査を実施します。"},
+    {h:"8. ユーザーの権利",text:"ユーザーはいつでも自身の個人情報の開示・訂正・削除・利用停止を請求できます。請求はお問い合わせフォームよりご連絡ください。本人確認後、30日以内に対応します。"},
+    {h:"9. Cookieおよびトラッキング",text:"本サービスではアクセス解析のためにCookieを使用することがあります。ブラウザ設定でCookieを無効化することができますが、一部機能が利用できなくなる場合があります。"},
+    {h:"10. 未成年者",text:"本サービスは大学生（18歳以上）を主なユーザーとして想定しています。18歳未満のユーザーが本サービスを利用する場合、保護者の同意を得てください。"},
+    {h:"11. ポリシーの変更",text:"本ポリシーは必要に応じて改定することがあります。重要な変更がある場合は、サービス上での告知またはLINE通知でお知らせします。"},
+    {h:"12. お問い合わせ",text:"個人情報の取扱いに関するお問い合わせは、本サービスのお問い合わせフォームからご連絡ください。（privacy@wasehack.jp）"}
+  ];
+  var h="";
+  sections.forEach(function(s){
+    if(s.sub){h+='<p class="lu">'+s.text+'</p>';return;}
+    h+='<h2>'+s.h+'</h2><p>'+s.text+'</p>';
+    if(s.items){h+='<ul>';s.items.forEach(function(i){h+='<li>'+i+'</li>';});h+='</ul>';}
+  });
+  el.innerHTML=h;
+}
+
+// ═══ NAVIGATION ═══
+function goPage(name){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});
+  document.querySelectorAll(".nl").forEach(function(l){l.classList.toggle("active",l.dataset.p===name);});
+  var p=document.getElementById("page-"+name);
+  if(p){p.classList.add("active");window.scrollTo(0,0);}
+  if(name==="circles")renderCircles();
+  if(name==="lifehack")renderLifehack();
+  if(name==="career")renderCareer();
+  if(name==="opinion")renderOpinionPage();
+  if(name==="shindan-waseda")startW();
+  if(name==="shindan-circle")startC();
+  if(name==="line-strategy")renderLineStrategy();
+  if(name==="privacy")renderPrivacy();
+}
+function renderOpinionPage(){renderOpinionList();}
+
+// ═══ UTILS ═══
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var _tt=null;
+function showToast(msg){
+  var t=document.getElementById("site-toast");
+  if(!t){t=document.createElement("div");t.id="site-toast";t.style.cssText="position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--inv);color:var(--inv-t);font-family:var(--fm);font-size:11px;letter-spacing:1px;padding:10px 20px;z-index:999;transition:opacity .3s";document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity="1";
+  if(_tt)clearTimeout(_tt);
+  _tt=setTimeout(function(){t.style.opacity="0";},3000);
+}
+
+// ═══ SCROLL REVEAL ═══
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add("vis");});},{threshold:0.06});
+document.querySelectorAll(".reveal").forEach(function(el){obs.observe(el);});
+
+// ═══ INIT ═══
+renderHome();
+</script>
+</body>
+</html>
